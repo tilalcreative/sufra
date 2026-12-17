@@ -25,7 +25,7 @@ function render(){
  const a=$('#app');window.scrollTo(0,0);
  $('#nav').innerHTML=[['home','🏠','الرئيسية'],['cuisines','🌍','المطابخ'],['search','🔎','بحث'],['fav','❤️','المفضلة'],['shop','🛒','التسوق']].map(x=>`<button class="${cur==x[0]?'on':''}" onclick="nav('${x[0]}')">${x[1]}<br>${x[2]}</button>`).join('');
  if(cur=='home'){const t=today();
-  a.innerHTML=`<h2>ماذا نطبخ اليوم؟</h2><div class="card" onclick="rec('${t.id}')"><img src="${D.imgs[t.id]}" alt="${t.name}" loading="lazy" decoding="async" width="400" height="250"><div style="padding:10px"><b>${t.name}</b><div class="sub">${t.desc}</div></div></div>
+  a.innerHTML=`<h2>ماذا نطبخ اليوم؟</h2><div class="card hero" onclick="rec('${t.id}')"><img src="${D.imgs[t.id]}" alt="${t.name}" loading="lazy" decoding="async" width="400" height="250"><div style="padding:10px"><b>${t.name}</b><div class="sub">${t.desc}</div></div></div>
   <button class="btn alt" onclick="offs++;snd('pop');render()">اقترح لي شيئاً آخر</button> <button class="btn" onclick="wiz()">مش عارف أطبخ إيه؟</button>`+
   [['quick','وجبات سريعة (30 دقيقة أو أقل)'],['cheap','وجبات اقتصادية'],['sweet','حلويات'],['easy','للمبتدئين']].map(([k,n])=>`<h2>${n}</h2><div class="row">${(k=='easy'?D.rs.filter(r=>r.lvl==1):coll(k)).slice(0,10).map(cardH).join('')}</div>`).join('')+`<h2>المطابخ</h2>`+cus();
  } else if(cur=='cuisines')a.innerHTML=cus();
